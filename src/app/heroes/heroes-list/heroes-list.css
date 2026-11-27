@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;900&display=swap');
+
+/* Fondo hoja de álbum con trama de puntos (halftone) */
+.comic-album {
+  min-height: 100vh;
+  background-color: #fff6d6;
+  background-image: radial-gradient(#e6c97a 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Portada / Barra superior */
+.comic-header {
+  background: linear-gradient(135deg, #ff7b00 0%, #ffb703 100%);
+  border: 4px solid #111111;
+  box-shadow: 8px 8px 0px #111111;
+  padding: 20px 24px;
+  border-radius: 6px;
+}
+
+.comic-title {
+  font-family: 'Bangers', cursive;
+  font-size: 3.1rem;
+  letter-spacing: 3px;
+  color: #ffea00;
+  -webkit-text-stroke: 2px #111111;
+  text-shadow: 4px 4px 0px #111111;
+  line-height: 1;
+}
+
+.text-red {
+  color: #ff1e1e;
+}
+
+/* Buscador y botón estilo cómic */
+.comic-input {
+  border: 3px solid #111111;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px #111111;
+  font-weight: 700;
+  background-color: #ffffff;
+}
+
+.comic-input:focus {
+  border-color: #111111;
+  box-shadow: 6px 6px 0px #ff1e1e;
+}
+
+.comic-btn {
+  font-family: 'Bangers', cursive;
+  font-size: 1.35rem;
+  letter-spacing: 1.5px;
+  background-color: #00d4ff;
+  color: #111111;
+  border: 3px solid #111111;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px #111111;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.comic-btn:hover {
+  background-color: #ffea00;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111111;
+}
+
+.comic-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+/* Loader */
+.comic-loader {
+  background-color: #ffea00;
+  border: 4px solid #111111;
+  box-shadow: 6px 6px 0px #111111;
+  padding: 16px 32px;
+}
+
+/* Estampa / Tarjeta */
+.comic-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 4px solid #111111;
+  box-shadow: 7px 7px 0px #111111;
+  padding: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comic-card:hover {
+  transform: translate(-5px, -5px) rotate(-1deg);
+  box-shadow: 12px 12px 0px #111111;
+  z-index: 5;
+}
+
+/* Número de estampa (#01) */
+.sticker-number {
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  background-color: #ffea00;
+  color: #111111;
+  font-family: 'Bangers', cursive;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  padding: 2px 10px;
+  border: 3px solid #111111;
+  box-shadow: 3px 3px 0px #111111;
+  z-index: 3;
+}
+
+/* Etiqueta de raza */
+.race-sticker {
+  position: absolute;
+  top: 16px;
+  right: -8px;
+  background-color: #ff2a54;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 3px solid #111111;
+  box-shadow: 3px 3px 0px #111111;
+  transform: rotate(4deg);
+  z-index: 3;
+}
+
+/* Viñeta de imagen con efecto de rayos de acción */
+.comic-panel {
+  height: 250px;
+  border: 3px solid #111111;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #ffe14d 0deg 12deg,
+    #ff9f1c 12deg 24deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.comic-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(4px 4px 0px #111111);
+  transition: transform 0.25s ease;
+}
+
+.comic-card:hover .comic-img {
+  transform: scale(1.12);
+}
+
+/* Contenido interno */
+.comic-body {
+  padding-top: 12px;
+}
+
+.hero-name {
+  font-family: 'Bangers', cursive;
+  font-size: 1.9rem;
+  letter-spacing: 1.5px;
+  color: #111111;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.hero-affiliation {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #0077b6;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Cajas de poder */
+.stat-box {
+  border: 2.5px solid #111111;
+  padding: 4px 6px;
+  text-align: center;
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.stat-ki {
+  background-color: #fff066;
+}
+
+.stat-max {
+  background-color: #72efdd;
+}
+
+.stat-title {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: #111111;
+}
+
+.stat-val {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cuadro de narración inferior con scroll */
+.comic-narration {
+  background-color: #fff9db;
+  border: 2.5px solid #111111;
+  padding: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.35;
+  height: 115px;
+  overflow-y: auto;
+}
+
+.comic-narration::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comic-narration::-webkit-scrollbar-track {
+  background: #ffe8a3;
+}
+
+.comic-narration::-webkit-scrollbar-thumb {
+  background: #111111;
+}

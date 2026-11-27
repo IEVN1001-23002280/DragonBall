@@ -1,0 +1,71 @@
+<div class="comic-album p-3 p-md-5">
+  <div class="comic-header mb-5">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-5 text-center text-lg-start">
+        <h1 class="comic-title m-0">DRAGON BALL <span class="text-red">Z</span></h1>
+      </div>
+
+      <div class="col-md-7 col-lg-4">
+        <input
+          [(ngModel)]="listFilter"
+          type="text"
+          class="form-control comic-input"
+          placeholder="Buscar guerrero o raza..."
+        />
+      </div>
+
+      <div class="col-md-5 col-lg-3">
+        <button (click)="showImage()" class="btn comic-btn w-100">
+          {{ muestraImage ? 'OCULTAR' : 'MOSTRAR' }} PERSONAJES
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center py-5">
+    <div class="comic-loader d-inline-block">
+      <div class="spinner-border text-dark" role="status"></div>
+      <p class="m-0 mt-2 fw-bold">¡CARGANDO KI...!</p>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    <div class="col" *ngFor="let heroe of heroes | heroesFilter:listFilter">
+      <div class="comic-card h-100 d-flex flex-column">
+        <div class="sticker-number">
+          #{{ heroe.id < 10 ? '0' + heroe.id : heroe.id }}
+        </div>
+
+        <div class="race-sticker">{{ heroe.race }}</div>
+
+        <div class="comic-panel" *ngIf="muestraImage">
+          <img [src]="heroe.image" [alt]="heroe.name" class="comic-img" loading="lazy" />
+        </div>
+
+        <div class="comic-body d-flex flex-column flex-grow-1">
+          <h3 class="hero-name">{{ heroe.name | uppercase }}</h3>
+          <div class="hero-affiliation">{{ heroe.affiliation }}</div>
+
+          <div class="row g-2 my-2">
+            <div class="col-6">
+              <div class="stat-box stat-ki">
+                <span class="stat-title">KI BASE</span>
+                <span class="stat-val">{{ heroe.ki }}</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="stat-box stat-max">
+                <span class="stat-title">KI MÁX</span>
+                <span class="stat-val">{{ heroe.maxKi }}</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="comic-narration mt-auto mb-0">
+            {{ heroe.description }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
